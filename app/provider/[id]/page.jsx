@@ -31,7 +31,7 @@ export default function ProviderProfilePage() {
   }, [id]);
 
   const contact = async () => {
-    if (!isAuthenticated) { router.push('/login'); return; }
+    // Redirection vers /login désactivée : navigation libre vers la messagerie.
     setContacting(true);
     try {
       const conv = await messageAPI.createConversation({ participant_1: user.id, participant_2: provider.user_id });

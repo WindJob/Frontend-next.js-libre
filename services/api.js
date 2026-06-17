@@ -21,7 +21,7 @@ const _clearSession = () => {
   localStorage.removeItem('refresh_token');
   localStorage.removeItem('user');
   delete api.defaults.headers.common['Authorization'];
-  window.location.href = '/login';
+  // Redirection vers /login désactivée : consultation libre des pages.
 };
 
 api.interceptors.request.use(

@@ -17,8 +17,7 @@ export default function MessagesPage() {
   const bottomRef = useRef(null);
 
   useEffect(() => {
-    if (!isAuthenticated) { router.replace('/login'); return; }
-    if (!user?.id) return;
+    if (!user?.id) { setLoading(false); return; }
     messageAPI.getConversations(user.id)
       .then(r => setConversations(r.data || []))
       .catch(() => {})
